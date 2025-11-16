@@ -62,6 +62,15 @@
              class="bg-gray-100 p-3 rounded-md text-gray-800 whitespace-pre-wrap border border-gray-300"></div>
       </div>
 
+      <!-- Nút Dịch -->
+          <button
+            onclick="goToTranslatePage()"
+            class="mt-3 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition flex items-center gap-2"
+          >
+            🌐 Dịch văn bản
+          </button>
+        </div>
+
       <!-- Phân loại -->
       <div>
         <h2 class="text-lg font-semibold text-gray-700 mb-2">🧩 Loại tài liệu:</h2>
@@ -143,6 +152,17 @@
         document.getElementById("loading").classList.add("hidden");
         alert("❌ Có lỗi xảy ra trong quá trình xử lý!");
         console.error(error);
+      }
+      function goToTranslatePage() {
+        if (!currentOcrText) {
+          alert("⚠️ Không có văn bản để dịch!");
+          return;
+        }
+
+        // Lưu văn bản OCR vào sessionStorage để trang dịch sử dụng
+        sessionStorage.setItem("ocrText", currentOcrText);
+        // Chuyển đến trang dịch
+        window.location.href = "/translate-ui";
       }
     }
   </script>
